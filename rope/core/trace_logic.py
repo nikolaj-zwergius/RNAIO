@@ -1,5 +1,5 @@
-import rope.definitions.rope_def as rd
-import rope.model.direction as di
+from rope.definitions.rope_def import NUCLEOTIDE_CHARS
+from rope.model.direction import direction
 from rope.core.grid_mapping import get_backbone_start, generate_np_pattern, check_round
 from numpy import ndarray
 from pathlib import Path
@@ -13,7 +13,7 @@ def base_pair_id(
         return (tup[0]-2,tup[1]),up
     if down in ["┊","!","*",":"]:
         return (tup[0]+2,tup[1]),down
-    if pattern[tup[0]][tup[1]] in rd.NUCLEOTIDE_CHARS:
+    if pattern[tup[0]][tup[1]] in NUCLEOTIDE_CHARS:
         return None,"."
     if pattern[tup[0]][tup[1]] == "X":
         return None,"@"
@@ -27,7 +27,7 @@ def trace_backbone(
     str,
     str,
     dict[tuple[int, int], int],
-    dict[tuple[int, int], di.direction],
+    dict[tuple[int, int], direction],
 ]:
     """Follow blueprint directions to the 3′ end and extract sequence data.
 
@@ -102,10 +102,10 @@ def trace_backbone(
             case _:
         
                 pass
-        if crossover and next_base_name in rd.structural_markers:
+        if crossover and next_base_name in structural_markers:
             seq+=next_base_name
             base_pair+=next_base_name
-        if next_base_name in rd.NUCLEOTIDE_CHARS:
+        if next_base_name in NUCLEOTIDE_CHARS:
             seq+=next_base_name
             n_map[next_base] = index
             index +=1

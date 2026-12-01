@@ -1,6 +1,6 @@
 from numpy import ndarray
-import rope.core.trace_logic as tp
-import rope.model.direction as di
+from rope.core.trace_logic import trace_backbone
+from rope.model.direction  import direction
 from rope.core.grid_mapping import (
     map_structure,
     count_repeats,
@@ -31,7 +31,7 @@ def trace_analysis_out(
     int,
     int,
     dict[tuple[int, int], int],
-    dict[tuple[int, int], di.direction],
+    dict[tuple[int, int], direction],
 ]:
     """Trace and summarize an RNA blueprint or an already-loaded grid.
 
@@ -66,7 +66,7 @@ def trace_analysis_out(
 
         grid = generate_np_pattern(pattern_file)
         p5,_,_= get_backbone_start(grid)
-        seq, structure_map,n_map, strand_dir = tp.trace_backbone(grid,header=kl_pattern)
+        seq, structure_map,n_map, strand_dir = trace_backbone(grid,header=kl_pattern)
     else:
         assert type(input_grid) == ndarray
         grid = input_grid
@@ -85,7 +85,7 @@ def trace_analysis_out(
     seq_output = "".join(seq_output)
 
     p5, _, _ = get_backbone_start(grid)
-    scrubbed_sequence, structure_map,n_map, strand_dir = tp.trace_backbone(grid,header=False)
+    scrubbed_sequence, structure_map,n_map, strand_dir = trace_backbone(grid,header=False)
     map_array = map_structure(structure_map)
     repeat_map, complement_zones, duplicate_zones, pattern_repeats, poly_repeats, restriction_sites = count_repeats(scrubbed_sequence,bpmap=map_array)
     barriers = build_barriers(structure_map, map_array, len(scrubbed_sequence))

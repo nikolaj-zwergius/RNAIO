@@ -1,4 +1,4 @@
-import rope.definitions.rope_def as rd
+from rope.definitions.rope_def import direction_markers, base_pairs_table, restriction_motifs
 import rope.model.direction as di
 import numpy as np
 from numpy import ndarray
@@ -90,13 +90,13 @@ def get_backbone_start(pattern: np.ndarray) -> tuple[tuple[int, int], tuple[int,
     p5 = find_5_prime(pattern)
     up, down, left, right = check_round(pattern, p5)
 
-    if up.isalpha() or up in rd.direction_markers:
+    if up.isalpha() or up in direction_markers:
         return p5, (p5[0] - 1, p5[1]), di.dir_up()
-    if down.isalpha() or down in rd.direction_markers:
+    if down.isalpha() or down in direction_markers:
         return p5, (p5[0] + 1, p5[1]), di.dir_down()
-    if left.isalpha() or left in rd.direction_markers:
+    if left.isalpha() or left in direction_markers:
         return p5, (p5[0], p5[1] - 1), di.dir_left()
-    if right.isalpha() or right in rd.direction_markers:
+    if right.isalpha() or right in direction_markers:
         return p5, (p5[0], p5[1] + 1), di.dir_right()
     raise ValueError("No valid first base")
 
@@ -120,7 +120,7 @@ def check_round(pattern: np.ndarray, tup: tuple[int, int]) -> tuple[str, str, st
 def reverse(seq:str) -> str:
     rev = ""
     for char in seq:
-        rev += rd.base_pairs_table[char][0]
+        rev += base_pairs_table[char][0]
         rev = rev[::-1]
     return rev
 
@@ -195,7 +195,7 @@ def count_repeats(
     for i in range(strand_length - complement_window + 1):
         block = sequence[i : i + complement_window]
         antisense = "".join(
-            rd.base_pairs_table[base]
+            base_pairs_table[base]
             for base in reversed(block)
         )
         j = sequence.find(antisense, i)
@@ -239,7 +239,7 @@ def count_repeats(
             for k in range(5):
                 repeat_map[i + k] = sequence[i]
 
-    for motif in rd.restriction_motifs:
+    for motif in restriction_motifs:
         j = sequence.find(motif)
         while j != -1:
             restriction_sites += 1
