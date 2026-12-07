@@ -1,7 +1,7 @@
 [project]
 name = "rnaio"
 version = "0.1.0"
-description = "RNA structural motif library"
+description = "RNA IO library"
 requires-python = ">=3.11"
 readme = "README.md"
 license = {text = "GPL-3.0 license"}
@@ -26,7 +26,7 @@ rope = ["data/**/*"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["motiflib*"]
+include = ["rnaio*"]
 
 
 [tool.setuptools]
