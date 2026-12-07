@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Mapping, Sequence, TextIO
 from rnaio.definitions.rope_def import NUCLEOTIDE_CHARS, VALID_BASES, flips
 import numpy as np
+from rnaio.model.direction import direction
 
 
 
@@ -12,7 +13,8 @@ def render_pattern(
     out: TextIO,
     message: str,
     data: Sequence[str] | str,
-    n_map: Mapping[tuple[int, int], int], 
+    n_map: Mapping[tuple[int, int], int],
+    grid: ndarray,
 ) -> None:
     out.write(message)
     for i in range(grid.shape[0]):
@@ -28,16 +30,16 @@ def render_pattern(
         out.write("".join(row_chars) + "\n")
 
 def render_strand_cell(
-    ch: str, i: int, j: int, strand_dir: Mapping[tuple[int, int], str]
+    ch: str, i: int, j: int, strand_dir: Mapping[tuple[int, int], direction]
 ) -> str:
     if ch == "p" or ch == "!" or ch == "*":
-        direction = strand_dir.get((i, j), "right")
-        if direction not in {"right", "left"}:
+        direction = strand_dir.get((i, j), None)
+        if direction is None:
             return "┊"
         return "─"
     if ch in NUCLEOTIDE_CHARS:
-        direction = strand_dir.get((i, j), "right")
-        if direction in {"up", "down"}:
+        direction = strand_dir.get((i, j), None)
+        if direction is None:
             return "┊"
         return "─"
     return ch
@@ -70,7 +72,7 @@ def structure_printer(
     poly_repeats: int,
     restriction_sites: int,
     n_map: Mapping[tuple[int, int], int],
-    strand_dir: Mapping[tuple[int, int], str],
+    strand_dir: Mapping[tuple[int, int], direction],
     problem: Sequence[str] | str | None = None,
 ) -> None:
     """Write a diagram, strand path, and available sequence annotations.
@@ -130,7 +132,7 @@ def analysis_out(
     poly_repeats: int,
     restriction_sites: int,
     n_map: dict[tuple[int, int], int],
-    strand_dir: dict[tuple[int, int], str],
+    strand_dir: dict[tuple[int, int], direction],
 ) -> tuple[
     ndarray,
     str,
@@ -143,7 +145,7 @@ def analysis_out(
     int,
     int,
     dict[tuple[int, int], int],
-    dict[tuple[int, int], str],
+    dict[tuple[int, int], direction],
 ]:
     with open(f"{outfile}", "w", encoding="utf-8") as output:
             output.write(f"{name}\n")

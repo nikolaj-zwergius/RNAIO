@@ -1,6 +1,7 @@
 from rnaio.definitions.rope_def import NUCLEOTIDE_CHARS
 from rnaio.model.direction import direction
 from rnaio.core.grid_mapping import get_backbone_start, generate_np_pattern, check_round
+from motiflib import structural_markers
 from numpy import ndarray
 from pathlib import Path
 
