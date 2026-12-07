@@ -1,5 +1,5 @@
-from rope.definitions.rope_def import direction_markers, base_pairs_table, restriction_motifs
-import rope.model.direction as di
+from rnaio.definitions.rope_def import direction_markers, base_pairs_table, restriction_motifs
+import rnaio.model.direction as di
 import numpy as np
 from numpy import ndarray
 from pathlib import Path

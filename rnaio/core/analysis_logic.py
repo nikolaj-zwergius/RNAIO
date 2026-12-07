@@ -1,16 +1,16 @@
 from numpy import ndarray
-from rope.core.trace_logic import trace_backbone
-from rope.model.direction  import direction
-from rope.core.grid_mapping import (
+from rnaio.core.trace_logic import trace_backbone
+from rnaio.model.direction  import direction
+from rnaio.core.grid_mapping import (
     map_structure,
     count_repeats,
     build_barriers,
     get_backbone_start,
     generate_np_pattern
 )
-from rope.io.blueprint_reader import parse_header, read_sequence_file
-from rope.core.trace_logic import trace_backbone
-from rope.io.structure_printers import analysis_out
+from rnaio.io.blueprint_reader import parse_header, read_sequence_file
+from rnaio.core.trace_logic import trace_backbone
+from rnaio.io.structure_printers import analysis_out
 
 
 def trace_analysis_out(

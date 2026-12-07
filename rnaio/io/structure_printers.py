@@ -1,9 +1,9 @@
 
-from rope.core.grid_mapping import  COMPLEMENT_WINDOW, DUPLICATE_WINDOW,generate_np_pattern
+from rnaio.core.grid_mapping import  COMPLEMENT_WINDOW, DUPLICATE_WINDOW,generate_np_pattern
 from numpy import ndarray
 from pathlib import Path
 from typing import Mapping, Sequence, TextIO
-from rope.definitions.rope_def import NUCLEOTIDE_CHARS, VALID_BASES, flips
+from rnaio.definitions.rope_def import NUCLEOTIDE_CHARS, VALID_BASES, flips
 import numpy as np
 
 
@@ -12,8 +12,7 @@ def render_pattern(
     out: TextIO,
     message: str,
     data: Sequence[str] | str,
-    n_map: Mapping[tuple[int, int], int],
-    grid: ndarray,
+    n_map: Mapping[tuple[int, int], int], 
 ) -> None:
     out.write(message)
     for i in range(grid.shape[0]):
